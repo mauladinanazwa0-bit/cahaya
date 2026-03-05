@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lentera Ibu | Bd. Nazwa Mauladina, S.Keb., M.Kes.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --warm-sand: #F5F1ED; --terracotta: #D17D6B; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--warm-sand); color: #333; scroll-behavior: smooth; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        
+        .hero-gradient { 
+            background: linear-gradient(rgba(245,241,237,0.85), rgba(245,241,237,0.85)), 
+            url('https://images.unsplash.com/photo-1519834785169-98be25ec3f84?auto=format&fit=crop&w=1350&q=80'); 
+            background-size: cover; background-position: center; 
+        }
+
+        .quiz-option { 
+            width: 100%; text-align: left; padding: 1rem; margin-bottom: 0.5rem; 
+            border: 1px solid #eee; border-radius: 1rem; background: white; 
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .quiz-option:hover { border-color: var(--terracotta); background-color: #FFF5F2; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeInUp 0.8s ease-out forwards; }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed w-full z-50 bg-white/70 backdrop-blur-lg px-8 py-4 flex justify-between items-center border-b border-orange-50">
+        <div class="text-2xl font-bold text-[#D17D6B]">Lentera Ibu</div>
+        <div class="hidden md:flex space-x-8 font-medium text-xs uppercase tracking-widest">
+            <a href="#home" class="hover:text-[#D17D6B]">Beranda</a>
+            <a href="#pelayanan" class="hover:text-[#D17D6B]">Pelayanan</a>
+            <a href="#kuis" class="hover:text-[#D17D6B]">Kuis Skrining</a>
+            <a href="#pendaftaran" class="hover:text-[#D17D6B]">Daftar</a>
+        </div>
+    </nav>
+
+    <section id="home" class="h-screen flex items-center justify-center text-center px-4 hero-gradient">
+        <div class="max-w-3xl animate-fade-in">
+            <h1 class="text-5xl md:text-7xl mb-6 text-slate-800">Cahaya Untuk <br><span class="italic font-light text-[#D17D6B]">Langkah Ibu</span></h1>
+            <p class="text-gray-500 mb-10 leading-relaxed max-w-lg mx-auto">Bd. Nazwa Mauladina, S.Keb., M.Kes.<br>Menemani Ibu menemukan pendaran cahaya batin kembali.</p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#kuis" class="bg-[#D17D6B] text-white px-8 py-3 rounded-full shadow-lg hover:bg-[#b86656] transition">Cek Kondisi Saya</a>
+                <a href="#pendaftaran" class="border border-[#D17D6B] text-[#D17D6B] px-8 py-3 rounded-full hover:bg-white transition">Daftar Konsultasi</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="pelayanan" class="py-24 px-8 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl mb-3">Pelayanan Profesional</h2>
+                <p class="text-gray-400 text-sm">Asuhan komprehensif dari hati untuk Ibu dan Buah Hati.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-[2rem] bg-[#FDF8F5] border border-orange-50 text-center">
+                    <div class="text-3xl mb-4">🕊️</div>
+                    <h3 class="text-lg font-bold mb-2">Konseling Perinatal</h3>
+                    <p class="text-xs text-gray-500 italic">Dukungan emosional masa hamil & nifas.</p>
+                </div>
+                <div class="p-8 rounded-[2rem] bg-[#FDF8F5] border border-orange-50 text-center">
+                    <div class="text-3xl mb-4">🩺</div>
+                    <h3 class="text-lg font-bold mb-2">Pemeriksaan Fisik</h3>
+                    <p class="text-xs text-gray-500 italic">Pemantauan kesehatan fisik & laktasi.</p>
+                </div>
+                <div class="p-8 rounded-[2rem] bg-[#FDF8F5] border border-orange-50 text-center">
+                    <div class="text-3xl mb-4">🤝</div>
+                    <h3 class="text-lg font-bold mb-2">Support Group</h3>
+                    <p class="text-xs text-gray-500 italic">Ruang aman berbagi sesama Ibu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kuis" class="py-24 px-8 bg-[#FDF8F5]">
+        <div class="max-w-2xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl mb-2">Skrining Mandiri</h2>
+                <p class="text-gray-500 text-sm italic">Kenali kondisi emosional Ibu sejenak.</p>
+            </div>
+            <div id="quiz-box" class="bg-white p-8 md:p-12 rounded-[3rem] shadow-sm border border-orange-50">
+                <div id="question-screen">
+                    <h3 id="question-text" class="text-xl mb-8 text-slate-700">Memuat pertanyaan...</h3>
+                    <div id="options-list" class="space-y-3"></div>
+                </div>
+                <div id="result-screen" class="hidden text-center animate-fade-in">
+                    <div class="text-5xl mb-6">🕯️</div>
+                    <h3 class="text-2xl font-bold mb-4 text-[#D17D6B]">Hasil Skrining</h3>
+                    <p id="analysis-text" class="text-gray-600 mb-8 italic"></p>
+                    <a href="#pendaftaran" class="inline-block bg-[#D17D6B] text-white px-8 py-3 rounded-full text-sm">Jadwalkan Konseling</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pendaftaran" class="py-24 px-8 bg-white">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-4xl mb-6">Pendaftaran <br><span class="text-[#D17D6B] italic font-light">Pelayanan</span></h2>
+                <p class="text-gray-500 text-sm mb-4 leading-relaxed">Jl. Sukajadi, Kota Bandung. <br>Bd. Nazwa Mauladina, S.Keb., M.Kes.</p>
+                <p class="text-xs text-gray-400">Sen - Jum: 09:00 - 16:00 | Sab: 09:00 - 12:00</p>
+            </div>
+            <form id="regForm" class="space-y-4 bg-[#FDF8F5] p-8 rounded-[3rem]">
+                <input type="text" id="nama" placeholder="Nama Lengkap" required class="w-full p-4 rounded-2xl border-none outline-none focus:ring-2 focus:ring-[#D17D6B]">
+                <input type="tel" id="wa" placeholder="WhatsApp (Aktif)" required class="w-full p-4 rounded-2xl border-none outline-none focus:ring-2 focus:ring-[#D17D6B]">
+                <select id="layanan" class="w-full p-4 rounded-2xl border-none outline-none">
+                    <option>Konseling Privat</option>
+                    <option>Pemeriksaan Fisik</option>
+                    <option>Support Group</option>
+                </select>
+                <button type="submit" class="w-full bg-[#D17D6B] text-white py-4 rounded-2xl font-bold hover:bg-[#b86656] transition shadow-lg">Kirim Pendaftaran</button>
+                <p id="successMsg" class="hidden text-center text-green-600 font-bold text-sm mt-4">✓ Berhasil Terkirim!</p>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-12 bg-[#FDF8F5] text-center">
+        <p class="text-[#D17D6B] font-bold text-xl">Lentera Ibu</p>
+        <p class="text-[10px] text-gray-400 mt-2">© 2026 Bd. Nazwa Mauladina, S.Keb., M.Kes.</p>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDWB24NOJkx2aFAQd-LbYEDXnQiDbXbstk",
+            authDomain: "cahaya-untuk-langkah-ibu.firebaseapp.com",
+            projectId: "cahaya-untuk-langkah-ibu",
+            storageBucket: "cahaya-untuk-langkah-ibu.firebasestorage.app",
+            messagingSenderId: "701200231918",
+            appId: "1:701200231918:web:cb82f0e8480b9087bb32ff",
+            measurementId: "G-8ZETX7YF20"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // KUIS
+        const questions = [
+            { q: "Seberapa sering Ibu merasa kewalahan dengan tanggung jawab baru?", opt: ["Hampir tidak pernah", "Kadang-kadang", "Sangat sering"], pts: [30, 20, 10] },
+            { q: "Apakah Ibu merasa memiliki waktu untuk beristirahat dengan cukup?", opt: ["Cukup sekali", "Kurang", "Sangat kurang"], pts: [30, 20, 10] },
+            { q: "Apakah Ibu merasa didengar oleh orang terdekat akhir-akhir ini?", opt: ["Sangat didengar", "Kurang didengar", "Tidak sama sekali"], pts: [30, 20, 10] }
+        ];
+
+        let cur = 0, score = 0;
+        function loadQ() {
+            const q = questions[cur];
+            document.getElementById('question-text').innerText = q.q;
+            const list = document.getElementById('options-list');
+            list.innerHTML = '';
+            q.opt.forEach((o, i) => {
+                const btn = document.createElement('button');
+                btn.className = "quiz-option";
+                btn.innerText = o;
+                btn.onclick = () => { score += q.pts[i]; cur++; cur < questions.length ? loadQ() : finish(); };
+                list.appendChild(btn);
+            });
+        }
+
+        async function finish() {
+            document.getElementById('question-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            let msg = score >= 80 ? "Lentera Ibu menyala terang. Ibu hebat dalam menjaga keseimbangan!" : score >= 50 ? "Lentera Ibu sedikit redup. Tak ada salahnya meluangkan waktu untuk konsultasi." : "Lentera Ibu butuh diisi ulang. Mari berbincang dengan bidan untuk menemukan kembali cahaya Ibu.";
+            document.getElementById('analysis-text').innerText = msg;
+            await addDoc(collection(db, "hasil_kuis"), { skor: score, pesan: msg, tgl: new Date() });
+        }
+        loadQ();
+
+        // PENDAFTARAN
+        document.getElementById('regForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerText = "Mengirim...";
+            btn.disabled = true;
+            try {
+                await addDoc(collection(db, "pendaftaran_ibu"), {
+                    nama: document.getElementById('nama').value,
+                    wa: document.getElementById('wa').value,
+                    layanan: document.getElementById('layanan').value,
+                    tgl: new Date()
+                });
+                document.getElementById('successMsg').classList.remove('hidden');
+                e.target.reset();
+            } catch (err) { alert("Error"); }
+            finally { btn.innerText = "Kirim Pendaftaran"; btn.disabled = false; }
+        };
+    </script>
+</body>
+</html>
